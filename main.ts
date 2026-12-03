@@ -45,6 +45,11 @@ function main(): void {
   if (LINE.trim().length === 0) {
     throw new Error("line must not be only whitespace");
   }
+  // One explanation, one line: a stray newline would split the entry
+  // across lines and break the single-read promise to grandma.
+  if (LINE.includes("\n") || LINE.includes("\r")) {
+    throw new Error("line must be a single line");
+  }
 
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
